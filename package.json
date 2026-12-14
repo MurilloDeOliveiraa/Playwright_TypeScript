@@ -1,18 +1,35 @@
 {
   "name": "playwright_typescript",
   "version": "1.0.0",
-  "description": "",
+  "description": "Playwright + TypeScript end-to-end test suite (Page Object Model) for the Sauce Demo web store",
   "main": "index.js",
   "scripts": {
-    "runTests": "npx playwright test",
-    "runTestsOnUI": "npx playwright test --ui"
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:smoke": "playwright test --grep @smoke --project=chromium",
+    "test:regression": "playwright test --grep @regression --project=chromium",
+    "test:e2e": "playwright test --grep @e2e --project=chromium",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed --project=chromium",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
   },
-  "keywords": [],
+  "keywords": [
+    "playwright",
+    "typescript",
+    "e2e",
+    "page-object-model",
+    "qa"
+  ],
   "author": "Murillo Lopes de Oliveira",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.10"
+    "@types/node": "^26.6.10",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
